@@ -1,26 +1,189 @@
 @import "tailwindcss";
 
+/* Scanova design tokens — extracted from scanova.io */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #fafafa;
+  --surface-2: #f2f2f2;
+  --foreground: #121314;
+  --muted: #585858;
+  --border: #e5e5e5;
+  --border-strong: #d0d0d0;
+  --primary: #c0392b;
+  --primary-dark: #a93226;
+  --primary-tint: #ffedeb;
+  --accent: #cb0083;
+  --info-tint: #eef9ff;
+  --success-tint: #eaffeb;
+  --link: #1a73e8;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-tint: var(--primary-tint);
+  --color-accent: var(--accent);
+  --color-info-tint: var(--info-tint);
+  --color-success-tint: var(--success-tint);
+  --color-link: var(--link);
+  --font-sans: var(--font-inter);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Article body typography */
+.prose-article {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--foreground);
+}
+
+.prose-article > * + * {
+  margin-top: 1.1em;
+}
+
+.prose-article h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 2.2em;
+  margin-bottom: 0.6em;
+  scroll-margin-top: 96px;
+}
+
+.prose-article h3 {
+  font-size: 1.17rem;
+  font-weight: 600;
+  margin-top: 1.8em;
+  margin-bottom: 0.5em;
+  scroll-margin-top: 96px;
+}
+
+.prose-article a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.prose-article a:hover {
+  text-decoration-color: var(--link);
+}
+
+.prose-article strong {
+  font-weight: 650;
+}
+
+.prose-article ul,
+.prose-article ol {
+  padding-left: 1.4em;
+}
+
+.prose-article ul {
+  list-style: disc;
+}
+
+.prose-article ol {
+  list-style: decimal;
+}
+
+.prose-article li + li {
+  margin-top: 0.45em;
+}
+
+.prose-article li > p + p {
+  margin-top: 0.45em;
+}
+
+.prose-article blockquote {
+  border-left: 3px solid var(--primary);
+  background: var(--surface);
+  padding: 0.9em 1.2em;
+  border-radius: 0 8px 8px 0;
+  color: #3d3d3d;
+  font-style: normal;
+}
+
+.prose-article blockquote p + p {
+  margin-top: 0.5em;
+}
+
+.prose-article blockquote em:last-child {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+.prose-article code {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.12em 0.38em;
+  font-size: 0.86em;
+  word-break: break-all;
+}
+
+.prose-article pre {
+  background: #121314;
+  color: #f2f2f2;
+  border-radius: 10px;
+  padding: 1.1em 1.3em;
+  overflow-x: auto;
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.prose-article pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  word-break: normal;
+  font-size: inherit;
+}
+
+.prose-article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose-article th {
+  text-align: left;
+  font-weight: 600;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border-strong);
+  padding: 0.6em 0.9em;
+  white-space: nowrap;
+}
+
+.prose-article td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.6em 0.9em;
+  vertical-align: top;
+}
+
+.prose-article hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5em 0;
 }
