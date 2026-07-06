@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GS1 Digital Link Hub
 
-## Getting Started
+A content knowledge base for CPG brands on **GS1 Digital Link**, **GS1 QR Codes**, and the **Sunrise 2027** 2D barcode transition. Built by [Scanova](https://scanova.io/).
 
-First, run the development server:
+Live: served under `/gs1-digital-link` (basePath), designed to slot into `https://scanova.io/gs1-digital-link` via reverse proxy with zero path rewrites.
+
+## Stack
+
+- Next.js (App Router, static generation) + Tailwind CSS v4
+- Markdown content in `content/*.md` with YAML frontmatter (title, description, category, order, takeaways, FAQ)
+- Design tokens matched to scanova.io (Inter, `#C0392B` primary, `#121314` text)
+
+## SEO / AEO
+
+- Per-article `Article`, `BreadcrumbList`, and `FAQPage` JSON-LD
+- `sitemap.xml`, `robots.txt`, and `llms.txt` (AI answer-engine index)
+- Key-takeaways blocks and standalone FAQ answers for answer-engine extraction
+- Canonical URLs via `NEXT_PUBLIC_SITE_URL` (set this when moving to scanova.io)
+
+## Content model
+
+Articles live in `content/<slug>.md`. Categories are defined in `lib/site.ts`:
+foundations, standard, sunrise-2027, implementation, use-cases, measurement.
+
+All quotes and statistics in the content were gathered from verified primary
+sources (GS1 UK/Tesco pilot retrospectives, GitHub issues, Hacker News, trade
+press, EU Commission pages) — sources are linked inline.
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000/gs1-digital-link
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Deployed on Vercel. To point canonicals at the final home:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+vercel env add NEXT_PUBLIC_SITE_URL production   # e.g. https://scanova.io
+```

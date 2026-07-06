@@ -1,5 +1,5 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://gs1-digital-link-hub.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://gs1-digital-link-fable.vercel.app";
 
 export const BASE_PATH = "/gs1-digital-link";
 
